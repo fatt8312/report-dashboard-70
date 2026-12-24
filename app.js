@@ -573,6 +573,13 @@ function getComparisonColumns(processed) {
     return [colClaim, colPaid];
   }
 
+  const colRev = numericColIndices.find(c => String(processed.headers[c]).includes('รายรับ'));
+  const colExp = numericColIndices.find(c => String(processed.headers[c]).includes('รายจ่าย'));
+
+  if (colRev !== undefined && colExp !== undefined) {
+    return [colRev, colExp];
+  }
+  
   return numericColIndices.slice(0, 2);
 }
 
