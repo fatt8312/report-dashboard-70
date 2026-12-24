@@ -4,16 +4,16 @@
  * Supports multi-table fetching for combined sub-tabs.
  */
 
-const SPREADSHEET_ID = '1yBSnSi38E2TN2kqxDU8y11--1xfFR0z41ye6Pc9KPnE';
+const SPREADSHEET_ID = '1fViMx75lEfZhNccBLsE_PFHBa4oL1gmHFJD_x6Lbes8';
 
 const SHEET_CONFIGS = [
   // Group 1: สรุปรายรับ & กองทุนหลัก
-  { id: 'compare_rev_exp', sheetName: 'เปรียบเทียบรายรับรายจ่ายปี69', category: 'cat1', name: 'เปรียบเทียบรายรับรายจ่ายปี69', label: 'เปรียบเทียบรายรับรายจ่ายปี 2569' },
-  { id: '1348229664', gid: '1348229664', sheetName: 'รายรับทุกกองทุน', category: 'cat1', name: 'รายรับทุกกองทุน', label: '1. สรุปรายรับรวมทุกกองทุน (2568 vs 2569)' },
-  { id: '636309133', gid: '636309133', sheetName: 'รายจ่ายทุกกองทุน', category: 'cat1', name: 'รายจ่ายทุกกองทุน', label: '2. สรุปรายจ่ายรวมทุกกองทุน (2568 vs 2569)' },
+  { id: 'compare_rev_exp', sheetName: 'เปรียบเทียบรายรับรายจ่ายปี 70', category: 'cat1', name: 'เปรียบเทียบรายรับรายจ่ายปี70', label: 'เปรียบเทียบรายรับรายจ่ายปี 2570' },
+  { id: '1348229664', gid: '1348229664', sheetName: 'รายรับทุกกองทุน', category: 'cat1', name: 'รายรับทุกกองทุน', label: '1. สรุปรายรับรวมทุกกองทุน (2569 vs 2570)' },
+  { id: '636309133', gid: '636309133', sheetName: 'รายจ่ายทุกกองทุน', category: 'cat1', name: 'รายจ่ายทุกกองทุน', label: '2. สรุปรายจ่ายรวมทุกกองทุน (2569 vs 2570)' },
   { id: '0', gid: '0', sheetName: 'การโอนงบกองทุน สปสช.', category: 'cat1', name: 'การโอนเงินงบกองทุน สปสช.', label: '3. รายงานโอนงบกองทุน สปสช.' },
-  //{ id: '1522372515', gid: '1522372515', sheetName: 'OPD - ตารางสรุปผลงานการเรียกเก็บรายได้ค่าบริการทางการแพทย์ 2569', category: 'cat1', name: 'สรุปรายได้ OPD 2569', label: '4. สรุปผลงานเรียกเก็บ OPD 2569' },
-  //{ id: '336478031', gid: '336478031', sheetName: 'IPD - ตารางสรุปผลงานการเรียกเก็บรายได้ค่าบริการทางการแพทย์ 2569 จำนวน', category: 'cat1', name: 'สรุปรายได้ IPD 2569', label: '5. สรุปผลงานเรียกเก็บ IPD 2569' },
+  //{ id: '1522372515', gid: '1522372515', sheetName: 'OPD - ตารางสรุปผลงานการเรียกเก็บรายได้ค่าบริการทางการแพทย์ 2570', category: 'cat1', name: 'สรุปรายได้ OPD 2570', label: '4. สรุปผลงานเรียกเก็บ OPD 2570' },
+  //{ id: '336478031', gid: '336478031', sheetName: 'IPD - ตารางสรุปผลงานการเรียกเก็บรายได้ค่าบริการทางการแพทย์ 2570 จำนวน', category: 'cat1', name: 'สรุปรายได้ IPD 2570', label: '5. สรุปผลงานเรียกเก็บ IPD 2570' },
 
   // Group 2: สิทธิการรักษา & ลูกหนี้ค่ารักษา
   { 
@@ -54,7 +54,7 @@ const SHEET_CONFIGS = [
   //{ id: '425872826', gid: '425872826', sheetName: 'CT scan-คลองท่อม', category: 'cat3', name: 'CT scan คลองท่อม', label: '13. CT Scan รพ.คลองท่อม' },
   //{ id: '1775364745', gid: '1775364745', sheetName: 'CT scan-กระบี่', category: 'cat3', name: 'CT scan รพ.กระบี่', label: '14. CT Scan รพ.กระบี่ (OPD)' },
   { id: '1018261975', gid: '1018261975', sheetName: 'PP Fs รายหน่วยบริการ', category: 'cat3', name: 'PP Fee Schedule', label: '9. PP Fee Schedule (สร้างเสริมสุขภาพ)' },
-  //{ id: '1882338852', gid: '1882338852', sheetName: 'PP Fee schedule 69 จำนวน', category: 'cat3', name: 'PP Fee Schedule 69', label: '16. PP Fee Schedule 2569' },
+  //{ id: '1882338852', gid: '1882338852', sheetName: 'PP Fee schedule 70 จำนวน', category: 'cat3', name: 'PP Fee Schedule 70', label: '16. PP Fee Schedule 2570' },
   //{ id: '1237475376', gid: '1237475376', sheetName: 'บริการวัคซีน', category: 'cat3', name: 'บริการวัคซีน', label: '17. วัคซีนสร้างเสริมภูมิคุ้มกัน' },
   //{ id: '1877989780', gid: '1877989780', sheetName: 'EMS', category: 'cat3', name: 'EMS สพฉ.', label: '18. แพทย์ฉุกเฉิน (EMS สพฉ.)' },
   { id: '1076853556', gid: '1076853556', sheetName: 'Palliative Care(mis)*', category: 'cat3', name: 'Palliative Care', label: '10. Palliative Care (ดูแลระยะสุดท้าย)' },
@@ -201,7 +201,7 @@ class SheetsService {
     if (!rows || rows.length === 0) return { headers: [], data: [] };
 
     // Custom parsing per sheet layout
-    if (sheetIdOrName === 'compare_rev_exp' || sheetIdOrName === 'เปรียบเทียบรายรับรายจ่ายปี69') {
+    if (sheetIdOrName === 'compare_rev_exp' || sheetIdOrName === 'เปรียบเทียบรายรับรายจ่ายปี70') {
       const dataRows = rows.slice(1).filter(r => {
         if (!r[0] || String(r[0]).trim() === '') return false;
         return !this.isTotalRow(r);
@@ -218,7 +218,7 @@ class SheetsService {
         return !this.isTotalRow(r);
       });
       return {
-        headers: [rows[0]?.[0] || 'กองทุน/สิทธิ', 'ปีงบประมาณ 2568 (บาท)', 'ปีงบประมาณ 2569 (บาท)'],
+        headers: [rows[0]?.[0] || 'กองทุน/สิทธิ', 'ปีงบประมาณ 2569 (บาท)', 'ปีงบประมาณ 2570 (บาท)'],
         data: dataRows
       };
     }
@@ -265,8 +265,8 @@ class SheetsService {
   getExecutiveKPIs() {
     if (!this.cache) return null;
 
-    let estRevenue2569 = 0;
-    let revenue2568 = 0;
+    let estRevenue2570 = 0;
+    let revenue2569 = 0;
     let ucRevenue = 0;
     let reimburseRevenue = 0;
     let cashRevenue = 0;
@@ -274,8 +274,8 @@ class SheetsService {
     let foreignRevenue = 0;
     let prbRevenue = 0;
 
-    let estExpenses2569 = 0;
-    let expenses2568 = 0;
+    let estExpenses2570 = 0;
+    let expenses2569 = 0;
 
     let nhsoAllocatedTotal = 0;
     let totalOpdVisits = 0;
@@ -287,14 +287,14 @@ class SheetsService {
       if (parsed && parsed.data) {
         parsed.data.forEach(row => {
           let name = String(row[0] || '').trim();
-          let v69 = this.parseNumber(row[2]);
+          let v70 = this.parseNumber(row[2]);
 
-          if (name.includes('UC') || name.includes('สปสช')) ucRevenue += v69;
-          else if (name.includes('เบิกได้')) reimburseRevenue += v69;
-          else if (name.includes('เงินสด')) cashRevenue += v69;
-          else if (name.includes('ประกันสังคม')) ssoRevenue += v69;
-          else if (name.includes('ต่างด้าว')) foreignRevenue += v69;
-          else if (name.includes('พรบ')) prbRevenue += v69;
+          if (name.includes('UC') || name.includes('สปสช')) ucRevenue += v70;
+          else if (name.includes('เบิกได้')) reimburseRevenue += v70;
+          else if (name.includes('เงินสด')) cashRevenue += v70;
+          else if (name.includes('ประกันสังคม')) ssoRevenue += v70;
+          else if (name.includes('ต่างด้าว')) foreignRevenue += v70;
+          else if (name.includes('พรบ')) prbRevenue += v70;
         });
       }
 
@@ -302,15 +302,15 @@ class SheetsService {
       if (raw) {
         raw.forEach(r => {
           if (r[0] && String(r[0]).trim() === 'รวม') {
-            revenue2568 = this.parseNumber(r[1]);
-            estRevenue2569 = this.parseNumber(r[2]);
+            revenue2569 = this.parseNumber(r[1]);
+            estRevenue2570 = this.parseNumber(r[2]);
           }
         });
       }
     }
 
-    if (estRevenue2569 === 0) {
-      estRevenue2569 = ucRevenue + reimburseRevenue + cashRevenue + ssoRevenue + foreignRevenue + prbRevenue;
+    if (estRevenue2570 === 0) {
+      estRevenue2570 = ucRevenue + reimburseRevenue + cashRevenue + ssoRevenue + foreignRevenue + prbRevenue;
     }
 
     // 2. Expenses from Sheet 636309133
@@ -319,20 +319,20 @@ class SheetsService {
       if (rawExp) {
         rawExp.forEach(r => {
           if (r[0] && String(r[0]).trim() === 'รวม') {
-            expenses2568 = this.parseNumber(r[1]);
-            estExpenses2569 = this.parseNumber(r[2]);
+            expenses2569 = this.parseNumber(r[1]);
+            estExpenses2570 = this.parseNumber(r[2]);
           }
         });
       }
 
-      if (estExpenses2569 === 0 && this.cache['636309133'].processed?.data) {
+      if (estExpenses2570 === 0 && this.cache['636309133'].processed?.data) {
         this.cache['636309133'].processed.data.forEach(row => {
-          estExpenses2569 += this.parseNumber(row[2]);
+          estExpenses2570 += this.parseNumber(row[2]);
         });
       }
     }
 
-    const profitLoss = estRevenue2569 - estExpenses2569;
+    const profitLoss = estRevenue2570 - estExpenses2570;
 
     // 3. OPD/IPD Stats from stats_combined
     if (this.cache['stats_combined']?.multiTables) {
@@ -351,10 +351,10 @@ class SheetsService {
     }
 
     return {
-      estRevenue2569,
-      revenue2568,
-      estExpenses2569,
-      expenses2568,
+      estRevenue2570,
+      revenue2569,
+      estExpenses2570,
+      expenses2569,
       profitLoss,
       ucRevenue,
       reimburseRevenue,
