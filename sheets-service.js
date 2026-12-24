@@ -207,7 +207,7 @@ class SheetsService {
         return !this.isTotalRow(r);
       });
       return {
-        headers: ['กองทุน', 'รายรับ', 'รายจ่าย'],
+        headers: ['กองทุน','จำนวน Visit', 'รายรับ', 'รายจ่าย'],
         data: dataRows
       };
     }
