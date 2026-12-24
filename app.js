@@ -211,15 +211,15 @@ function renderOverviewTab() {
   if (!kpis) return;
 
   // 1. Revenue Card
-  document.getElementById('kpi-est-revenue').textContent = formatCurrency(kpis.estRevenue2569) + ' ฿';
+  document.getElementById('kpi-est-revenue').textContent = formatCurrency(kpis.estRevenue2570) + ' ฿';
   let revGrowth = 0;
-  if (kpis.revenue2568 > 0) revGrowth = ((kpis.estRevenue2569 - kpis.revenue2568) / kpis.revenue2568 * 100).toFixed(1);
+  if (kpis.revenue2569 > 0) revGrowth = ((kpis.estRevenue2570 - kpis.revenue2569) / kpis.revenue2569 * 100).toFixed(1);
   document.getElementById('kpi-growth-tag').textContent = `เทียบปี 68 (${revGrowth >= 0 ? '+' : ''}${revGrowth}%)`;
 
   // 2. Expenses Card
-  document.getElementById('kpi-est-expenses').textContent = formatCurrency(kpis.estExpenses2569) + ' ฿';
+  document.getElementById('kpi-est-expenses').textContent = formatCurrency(kpis.estExpenses2570) + ' ฿';
   let expGrowth = 0;
-  if (kpis.expenses2568 > 0) expGrowth = ((kpis.estExpenses2569 - kpis.expenses2568) / kpis.expenses2568 * 100).toFixed(1);
+  if (kpis.expenses2569 > 0) expGrowth = ((kpis.estExpenses2570 - kpis.expenses2569) / kpis.expenses2569 * 100).toFixed(1);
   document.getElementById('kpi-exp-growth').textContent = `เทียบปี 68 (${expGrowth >= 0 ? '+' : ''}${expGrowth}%)`;
 
   // 3. Profit / Loss Card
@@ -248,7 +248,7 @@ function renderChart1_CompareBar() {
   const ctx = document.getElementById('chart-compare-bar');
   if (!ctx) return;
 
-  const compareSheet = window.sheetsService.cache['compare_rev_exp'] || window.sheetsService.cache['เปรียบเทียบรายรับรายจ่ายปี69'];
+  const compareSheet = window.sheetsService.cache['compare_rev_exp'] || window.sheetsService.cache['เปรียบเทียบรายรับรายจ่ายปี 70'];
   const compareData = compareSheet?.processed;
 
   const labels = [];
@@ -258,8 +258,8 @@ function renderChart1_CompareBar() {
   if (compareData && compareData.data) {
     compareData.data.forEach(r => {
       let name = String(r[0] || '').trim();
-      let rev = window.sheetsService.parseNumber(r[1]);
-      let exp = window.sheetsService.parseNumber(r[2]);
+      let rev = window.sheetsService.parseNumber(r[2]);
+      let exp = window.sheetsService.parseNumber(r[3]);
       if (name && !name.includes('รวม') && (rev > 0 || exp > 0)) {
         labels.push(name);
         revenueVals.push(rev);
@@ -524,7 +524,25 @@ function renderSubTabCharts(currentSheet) {
   const col2Idx = colsToUse[1] !== undefined ? colsToUse[1] : 2;
 
   renderTopComparisonCards(processed, col1Idx, col2Idx);
-  renderLeftSubChart(processed, col2Idx !== undefined ? col2Idx : col1Idx);
+    // โดนัทซ้าย: แท็บรายรับรายจ่ายให้แสดงสัดส่วน "จำนวน Visit" ของแต่ละกองทุน
+  let donutCol = col2Idx !== undefined ? col2Idx : col1Idx;
+  const headersText = (processed.headers || []).map(h => String(h));
+  const hasRevExp = headersText.some(h => h.includes('รายรับ')) && headersText.some(h => h.includes('รายจ่าย'));
+  const visitCol = headersText.findIndex(h => /visit/i.test(h));
+  if (hasRevExp && visitCol > 0) donutCol = visitCol;
+
+    // ชื่อกราฟ: เปลี่ยนเฉพาะแท็บรายรับรายจ่าย
+  const barTitle = document.getElementById('sub-chart-title');
+  const leftTitle = document.getElementById('sub-left-chart-title');
+  if (barTitle) {
+    barTitle.textContent = hasRevExp ? 'รายรับเทียบรายจ่าย แยกตามกองทุน' : 'กราฟสรุปเปรียบเทียบประจำแท็บย่อย';
+  }
+  if (leftTitle) {
+    leftTitle.textContent = 'สัดส่วนจำนวน Visit แยกตามกองทุน';
+    leftTitle.classList.toggle('hidden', !(hasRevExp && visitCol > 0));
+  }
+
+  renderLeftSubChart(processed, donutCol);
   renderSubChart(processed, colsToUse);
 }
 
@@ -573,13 +591,14 @@ function getComparisonColumns(processed) {
     return [colClaim, colPaid];
   }
 
+
   const colRev = numericColIndices.find(c => String(processed.headers[c]).includes('รายรับ'));
   const colExp = numericColIndices.find(c => String(processed.headers[c]).includes('รายจ่าย'));
 
   if (colRev !== undefined && colExp !== undefined) {
     return [colRev, colExp];
   }
-  
+
   return numericColIndices.slice(0, 2);
 }
 
